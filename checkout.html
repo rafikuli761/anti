@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নিরাপদ পেমেন্ট | Expert IT Agency</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background: #F8FAFC;
+        }
+
+        .checkout-layout {
+            padding: var(--space-8) var(--space-4);
+            max-width: 580px;
+            margin: 0 auto;
+        }
+
+        .checkout-header {
+            text-align: center;
+            margin-bottom: var(--space-8);
+        }
+
+        /* Progress Steps */
+        .progress-steps {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--space-8);
+            position: relative;
+        }
+
+        .progress-line {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--border);
+            z-index: 1;
+            transform: translateY(-50%);
+        }
+
+        .progress-line-active {
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 50%;
+            height: 2px;
+            background: var(--primary-blue);
+            z-index: 2;
+            transform: translateY(-50%);
+            transition: width 0.3s;
+        }
+
+        .step-node {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            z-index: 3;
+            position: relative;
+        }
+
+        .step-node.active {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+        }
+
+        .step-node.completed {
+            background: var(--primary-blue);
+            border-color: var(--primary-blue);
+            color: white;
+        }
+
+        .step-label {
+            position: absolute;
+            top: 40px;
+            white-space: nowrap;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-muted);
+        }
+
+        .step-node.active .step-label {
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        .step-node.completed .step-label {
+            color: var(--text-dark);
+        }
+
+        /* Order Summary */
+        .order-summary {
+            background: var(--primary-light);
+            border: 1.5px solid rgba(41, 82, 232, 0.1);
+            border-radius: var(--radius-lg);
+            padding: var(--space-6);
+            margin-bottom: var(--space-6);
+        }
+
+        /* Payment Methods Grid */
+        .payment-methods {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 12px;
+            margin-bottom: var(--space-6);
+        }
+
+        .method-card {
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: var(--space-4);
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            position: relative;
+        }
+
+        .method-card:hover {
+            border-color: #B2CCFF;
+            background: #F8FAFC;
+        }
+
+        .method-card.selected {
+            border-color: var(--primary-blue);
+            background: var(--primary-light);
+            box-shadow: 0 4px 12px rgba(41, 82, 232, 0.1);
+        }
+
+        .method-check {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 20px;
+            height: 20px;
+            background: var(--primary-blue);
+            color: white;
+            border-radius: 50%;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .method-card.selected .method-check {
+            display: flex;
+        }
+
+        .method-icon {
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 8px;
+            font-size: 24px;
+        }
+
+        .method-name {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-dark);
+            font-family: var(--font-heading);
+        }
+
+        /* Dynamic forms */
+        .payment-form {
+            display: none;
+            margin-bottom: var(--space-8);
+        }
+
+        .payment-form.active {
+            display: block;
+            animation: fadeIn 0.3s;
+        }
+
+        .mfs-number-box {
+            background: #FFFBEB;
+            border: 1.5px dashed var(--amber-warning);
+            padding: var(--space-4);
+            border-radius: var(--radius-md);
+            text-align: center;
+            margin-bottom: var(--space-4);
+        }
+
+        .ssl-box {
+            background: #ECFDF5;
+            border: 1.5px solid #00A651;
+            padding: var(--space-6);
+            border-radius: var(--radius-md);
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="checkout-layout">
+
+        <div class="checkout-header">
+            <a href="index.html"
+                style="display: inline-flex; justify-content: center; margin-bottom: 8px; text-decoration: none;">
+                <i data-lucide="lightbulb" style="color: var(--primary-blue);" width="32" height="32"></i>
+            </a>
+            <h1 class="card-title text-bengali">নিরাপদ পেমেন্ট</h1>
+        </div>
+
+        <div class="progress-steps" style="margin-bottom: 60px;">
+            <div class="progress-line"></div>
+            <div class="progress-line-active"></div>
+
+            <div class="step-node completed">
+                <i data-lucide="check" width="16"></i>
+                <div class="step-label">Order Details</div>
+            </div>
+            <div class="step-node active" style="margin-left: -5%;">
+                2
+                <div class="step-label">Payment</div>
+            </div>
+            <div class="step-node">
+                3
+                <div class="step-label">Confirmation</div>
+            </div>
+        </div>
+
+        <div class="order-summary fade-in-up">
+            <div class="flex justify-between items-center mb-4">
+                <span class="text-bengali" style="font-weight: 600; color: var(--text-dark);">অর্ডার সামারি</span>
+                <span class="text-mono" style="font-size: 13px; color: var(--text-muted);">EIA-7845-0512</span>
+            </div>
+            <div style="background: white; border-radius: 8px; padding: 16px;">
+                <div class="flex justify-between mb-2">
+                    <span style="font-weight: 500;">Fiverr Gig Review</span>
+                    <span>৳1,450 x 3</span>
+                </div>
+                <div class="flex justify-between mb-4 pb-4"
+                    style="border-bottom: 1px dashed var(--border); color: var(--text-muted); font-size: 14px;">
+                    <span>Service Charge (Gateway)</span>
+                    <span>৳50</span>
+                </div>
+                <div class="flex justify-between align-end">
+                    <span style="font-weight: 600; color: var(--text-dark);">সর্বমোট (Total)</span>
+                    <span
+                        style="font-size: 24px; font-weight: 800; color: var(--primary-blue); font-family:var(--font-heading);">৳4,400</span>
+                </div>
+            </div>
+        </div>
+
+        <h3 class="text-bengali mb-4" style="font-weight: 600; font-size: 16px;">পেমেন্ট মেথড নির্বাচন করুন</h3>
+
+        <div class="payment-methods fade-in-up delay-100">
+            <div class="method-card selected" onclick="selectMethod('bkash', this)">
+                <div class="method-check"><i data-lucide="check" width="12"></i></div>
+                <div class="method-icon">
+                    <div
+                        style="width:32px;height:32px;border-radius:50%;background:#E2136E;color:white;display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;">
+                        b</div>
+                </div>
+                <div class="method-name" style="color: #E2136E;">bKash</div>
+            </div>
+
+            <div class="method-card" onclick="selectMethod('nagad', this)">
+                <div class="method-check"><i data-lucide="check" width="12"></i></div>
+                <div class="method-icon">
+                    <div style="width:32px;height:22px;background:#F06D21;border-radius:4px;"></div>
+                </div>
+                <div class="method-name" style="color: #F06D21;">Nagad</div>
+            </div>
+
+            <div class="method-card" onclick="selectMethod('ssl', this)">
+                <div class="method-check"><i data-lucide="check" width="12"></i></div>
+                <div class="method-icon"><i data-lucide="credit-card" width="32" color="#00A651"></i></div>
+                <div class="method-name" style="color: #00A651;">SSL Commerz</div>
+            </div>
+        </div>
+
+        <!-- MFS Form (bKash/Nagad/Rocket) -->
+        <div id="form-mfs" class="payment-form active fade-in-up delay-200">
+            <div class="mfs-number-box">
+                <div class="text-bengali text-sm mb-1" style="color: var(--amber-warning);">এই নম্বরে Send Money করুন
+                    (<span id="mfs-type-name">bKash</span> Personal)</div>
+                <div style="font-size: 24px; font-weight: 700; letter-spacing: 2px;" class="text-mono"
+                    id="mfs-agent-number">01751106864</div>
+            </div>
+
+            <div class="input-group">
+                <label class="input-label text-bengali">আপনি যে নম্বর থেকে টাকা পাঠিয়েছেন</label>
+                <input type="tel" class="input-field text-mono" placeholder="01XXXXXXXXX">
+            </div>
+
+            <div class="input-group">
+                <label class="input-label text-bengali">Transaction ID (TrxID)</label>
+                <input type="text" class="input-field text-mono text-uppercase" placeholder="8JH6G5F4D3">
+            </div>
+        </div>
+
+        <!-- SSL Commerz Form -->
+        <div id="form-ssl" class="payment-form fade-in-up delay-200">
+            <div class="ssl-box">
+                <i data-lucide="shield-check" width="48" height="48" color="#00A651" style="margin: 0 auto 16px;"></i>
+                <h4 style="color: #00A651; font-weight: 700; margin-bottom: 8px;">SSL Commerz Secure Payment</h4>
+                <p class="text-bengali text-sm" style="color: var(--text-medium);">Pay with your Card (Visa, MasterCard,
+                    Amex) or Mobile Banking automatically via SSL Commerz secure gateway.</p>
+            </div>
+        </div>
+
+        <button onclick="window.location.href='dashboard.html'"
+            class="btn btn-primary w-full text-bengali fade-in-up delay-300"
+            style="height: 54px; font-size: 18px; box-shadow: 0 8px 24px rgba(41,82,232,0.3);">
+            পেমেন্ট নিশ্চিত করুন (Checkout)
+        </button>
+        <div class="text-center mt-4">
+            <a href="#" class="text-bengali text-sm" style="color: var(--text-muted); text-decoration: none;">← অর্ডার
+                বাতিল করুন</a>
+        </div>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function selectMethod(method, el) {
+            // UI Update
+            document.querySelectorAll('.method-card').forEach(card => card.classList.remove('selected'));
+            el.classList.add('selected');
+
+            // Hide all forms
+            document.querySelectorAll('.payment-form').forEach(f => f.classList.remove('active'));
+
+            // Show relevant form
+            if (method === 'bkash') {
+                document.getElementById('form-mfs').classList.add('active');
+                document.getElementById('mfs-type-name').innerText = 'bKash';
+                document.getElementById('mfs-agent-number').innerText = '01751106864';
+            } else if (method === 'nagad') {
+                document.getElementById('form-mfs').classList.add('active');
+                document.getElementById('mfs-type-name').innerText = 'Nagad';
+                document.getElementById('mfs-agent-number').innerText = '01655506864';
+            } else if (method === 'ssl') {
+                document.getElementById('form-ssl').classList.add('active');
+            }
+        }
+    </script>
+</body>
+
+</html>

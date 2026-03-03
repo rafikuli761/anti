@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>নতুন একাউন্ট খুলুন | Expert IT Agency</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .auth-layout {
+            display: flex;
+            min-height: 100vh;
+            background: var(--background);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Animated background elements */
+        .auth-bg-element-1 {
+            position: absolute;
+            top: -100px;
+            right: -100px;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(124, 58, 237, 0.1) 0%, rgba(238, 242, 255, 0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+            animation: pulse-slow 8s infinite alternate;
+        }
+
+        .auth-bg-element-2 {
+            position: absolute;
+            bottom: -50px;
+            left: -50px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(41, 82, 232, 0.1) 0%, rgba(238, 242, 255, 0) 70%);
+            border-radius: 50%;
+            z-index: 0;
+            animation: pulse-slow 6s infinite alternate-reverse;
+        }
+
+        @keyframes pulse-slow {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.2);
+            }
+        }
+
+        /* Left Side Illustration */
+        .auth-left {
+            flex: 1;
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: var(--space-8);
+            background: var(--hero-gradient);
+            position: relative;
+            color: white;
+            z-index: 1;
+        }
+
+        @media (min-width: 1024px) {
+            .auth-left {
+                display: flex;
+            }
+        }
+
+        .auth-right {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: var(--space-6);
+            z-index: 1;
+            overflow-y: auto;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 480px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--white);
+            border-radius: 18px;
+            padding: var(--space-8);
+            box-shadow: var(--shadow-lg);
+            margin: auto;
+        }
+
+        /* Form elements */
+        .input-group {
+            margin-bottom: 14px;
+        }
+
+        .password-strength {
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            margin-top: 8px;
+            overflow: hidden;
+            display: flex;
+        }
+
+        .strength-bar {
+            height: 100%;
+            width: 0%;
+            transition: all 0.3s ease;
+        }
+
+        .strength-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            text-align: right;
+            display: block;
+        }
+
+        /* Grid for half width inputs */
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .password-input-group {
+            position: relative;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-layout">
+        <div class="auth-bg-element-1"></div>
+        <div class="auth-bg-element-2"></div>
+
+        <!-- Left Illustration (Desktop) -->
+        <div class="auth-left">
+            <div
+                style="position: absolute; width: 100%; height: 100%; background: url('data:image/svg+xml;utf8,<svg width=\'20\' height=\'20\' xmlns=\'http://www.w3.org/2000/svg\'><circle cx=\'2\' cy=\'2\' r=\'1\' fill=\'white\' fill-opacity=\'0.2\'/></svg>'); opacity: 0.5;">
+            </div>
+
+            <div style="position: relative; z-index: 2; max-width: 400px; text-align: center;">
+                <div
+                    style="width: 80px; height: 80px; background: rgba(255,255,255,0.2); border-radius: 20px; display: flex; align-items: center; justify-content: center; margin: 0 auto 24px; backdrop-filter: blur(8px);">
+                    <i data-lucide="rocket" width="40" height="40"></i>
+                </div>
+                <h2 class="section-title text-bengali mb-4" style="color: white; font-size: 40px;">আপনার ফ্রিল্যান্সিং
+                    ক্যারিয়ার হবে আরও সহজ</h2>
+                <p class="body-large text-bengali" style="color: rgba(255,255,255,0.8);">মাত্র ২ মিনিটে একাউন্ট তৈরি
+                    করুন এবং উপভোগ করুন সকল প্রিমিয়াম সার্ভিস।</p>
+
+                <div class="mt-8"
+                    style="text-align: left; background: rgba(0,0,0,0.2); padding: 24px; border-radius: 16px; backdrop-filter: blur(8px);">
+                    <div style="display:flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                        <i data-lucide="check-circle-2" color="#0EA572"></i>
+                        <span>No hidden charges</span>
+                    </div>
+                    <div style="display:flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+                        <i data-lucide="check-circle-2" color="#0EA572"></i>
+                        <span>Instant order processing</span>
+                    </div>
+                    <div style="display:flex; align-items: center; gap: 12px;">
+                        <i data-lucide="check-circle-2" color="#0EA572"></i>
+                        <span>Secure checkout with bKash/Nagad</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Auth Form -->
+        <div class="auth-right">
+            <div class="auth-card fade-in-up">
+                <div class="text-center mb-6">
+                    <h1 class="card-title text-bengali text-dark mb-2">নতুন একাউন্ট খুলুন 🚀</h1>
+                    <p class="text-muted text-bengali text-sm">নিচের তথ্যগুলো দিয়ে রেজিস্ট্রেশন সম্পন্ন করুন</p>
+                </div>
+
+                <form action="dashboard.html" method="GET">
+                    <div class="input-group">
+                        <label class="input-label text-bengali">পুরো নাম</label>
+                        <input type="text" class="input-field w-full" placeholder="MD Rakibul Islam" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="input-group">
+                            <label class="input-label text-bengali">ইমেইল</label>
+                            <input type="email" class="input-field w-full" placeholder="example@gmail.com" required>
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label text-bengali">ফোন নাম্বার</label>
+                            <input type="tel" class="input-field w-full text-mono" placeholder="01700000000" required>
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label text-bengali">পাসওয়ার্ড</label>
+                        <div class="password-input-group">
+                            <input type="password" class="input-field w-full" id="pwd" placeholder="••••••••" required
+                                onkeyup="checkStrength(this.value)">
+                            <button type="button" class="toggle-password" onclick="togglePwd('pwd', 'eye-icon')">
+                                <i data-lucide="eye" width="18" id="eye-icon"></i>
+                            </button>
+                        </div>
+                        <div class="password-strength">
+                            <div class="strength-bar" id="strength-bar"></div>
+                        </div>
+                        <span class="strength-text text-bengali" id="strength-text">পাসওয়ার্ড প্রদান করুন</span>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label text-bengali">পাসওয়ার্ড নিশ্চিত করুন</label>
+                        <div class="password-input-group">
+                            <input type="password" class="input-field w-full" id="pwd2" placeholder="••••••••" required>
+                            <button type="button" class="toggle-password" onclick="togglePwd('pwd2', 'eye-icon2')">
+                                <i data-lucide="eye" width="18" id="eye-icon2"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="mb-6 mt-4">
+                        <label style="display: flex; align-items: flex-start; gap: 8px; cursor: pointer;">
+                            <input type="checkbox" required style="margin-top: 4px; accent-color: var(--primary-blue);">
+                            <span style="font-size: 13px; color: var(--text-medium);" class="text-bengali">আমি <a
+                                    href="#" style="color:var(--primary-blue)">Terms & Conditions</a> এবং <a href="#"
+                                    style="color:var(--primary-blue)">Privacy Policy</a> এর সাথে একমত।</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full text-bengali"
+                        style="height: 48px; font-size: 16px; box-shadow: 0 4px 16px rgba(41,82,232,0.3);">
+                        ✅ রেজিস্টার করুন
+                    </button>
+                </form>
+
+                <p class="text-center text-bengali mt-6 text-sm" style="color: var(--text-muted);">
+                    আগেই একাউন্ট আছে? <a href="login.html"
+                        style="color: var(--primary-blue); font-weight: 600; text-decoration: none;">লগইন করুন →</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        lucide.createIcons();
+
+        function togglePwd(inputId, iconId) {
+            const input = document.getElementById(inputId);
+            const icon = document.getElementById(iconId);
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.setAttribute('data-lucide', 'eye-off');
+            } else {
+                input.type = 'password';
+                icon.setAttribute('data-lucide', 'eye');
+            }
+            lucide.createIcons();
+        }
+
+        function checkStrength(pwd) {
+            const bar = document.getElementById('strength-bar');
+            const text = document.getElementById('strength-text');
+
+            if (pwd.length === 0) {
+                bar.style.width = '0%';
+                text.innerText = 'পাসওয়ার্ড প্রদান করুন';
+                return;
+            }
+
+            let strength = 0;
+            if (pwd.length >= 6) strength += 1;
+            if (pwd.length >= 8) strength += 1;
+            if (/[A-Z]/.test(pwd)) strength += 1;
+            if (/[0-9]/.test(pwd)) strength += 1;
+            if (/[^A-Za-z0-9]/.test(pwd)) strength += 1;
+
+            if (strength <= 2) {
+                bar.style.width = '33%';
+                bar.style.background = 'var(--red-danger)';
+                text.innerText = 'দুর্বল পাসওয়ার্ড';
+                text.style.color = 'var(--red-danger)';
+            } else if (strength <= 3) {
+                bar.style.width = '66%';
+                bar.style.background = 'var(--amber-warning)';
+                text.innerText = 'মাঝারি পাসওয়ার্ড';
+                text.style.color = 'var(--amber-warning)';
+            } else {
+                bar.style.width = '100%';
+                bar.style.background = 'var(--green-success)';
+                text.innerText = 'শক্তিশালী পাসওয়ার্ড';
+                text.style.color = 'var(--green-success)';
+            }
+        }
+    </script>
+</body>
+
+</html>

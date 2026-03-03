@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Expert IT Agency</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            background-color: #F8FAFC;
+        }
+
+        .dashboard-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Dark Admin Sidebar */
+        .sidebar {
+            width: 260px;
+            background: #111827;
+            color: white;
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            z-index: 40;
+        }
+
+        .sidebar-header {
+            padding: var(--space-6);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-menu {
+            padding: var(--space-4) 0;
+            flex: 1;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            padding: 14px var(--space-6);
+            color: #9CA3AF;
+            text-decoration: none;
+            gap: 12px;
+            font-size: 15px;
+            font-weight: 500;
+            transition: all 0.2s;
+            cursor: pointer;
+            border-left: 4px solid transparent;
+        }
+
+        .nav-item:hover {
+            color: white;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-item.active {
+            color: white;
+            background: rgba(41, 82, 232, 0.2);
+            border-left-color: var(--primary-blue);
+        }
+
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .topbar {
+            height: 70px;
+            background: var(--white);
+            border-bottom: 1.5px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 var(--space-8);
+            position: sticky;
+            top: 0;
+            z-index: 30;
+        }
+
+        .content-area {
+            padding: var(--space-8);
+        }
+
+        /* 5 Stat Cards */
+        .admin-stats-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 20px;
+            margin-bottom: var(--space-8);
+        }
+
+        .admin-stat-card {
+            background: var(--white);
+            padding: var(--space-6);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+        }
+
+        .trend-up {
+            color: var(--green-success);
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .trend-down {
+            color: var(--red-danger);
+            font-size: 13px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Tables Admin */
+        .admin-table {
+            background: var(--white);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .admin-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .admin-table th {
+            background: #F1F5F9;
+            padding: 14px 24px;
+            font-size: 12px;
+            font-weight: 700;
+            color: #64748B;
+            text-transform: uppercase;
+            border-bottom: 1px solid var(--border);
+            text-align: left;
+        }
+
+        .admin-table td {
+            padding: 16px 24px;
+            border-bottom: 1px solid var(--border);
+            font-size: 14px;
+            color: var(--text-dark);
+        }
+
+        .pill-tab-bar {
+            display: flex;
+            gap: 8px;
+            border-bottom: 1px solid var(--border);
+            padding: var(--space-4) var(--space-6);
+        }
+
+        .pill-tab {
+            padding: 6px 16px;
+            border-radius: var(--radius-full);
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            color: var(--text-muted);
+            background: #F8FAFC;
+        }
+
+        .pill-tab.active {
+            background: var(--primary-dark);
+            color: white;
+        }
+
+        /* Settings Toggle */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 44px;
+            height: 24px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #cbd5e1;
+            transition: .4s;
+            border-radius: 24px;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked+.slider {
+            background-color: var(--green-success);
+        }
+
+        input:checked+.slider:before {
+            transform: translateX(20px);
+        }
+
+        .settings-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: var(--space-6);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .settings-row:last-child {
+            border-bottom: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="dashboard-layout">
+
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <i data-lucide="shield" style="color: #60A5FA;"></i>
+                <span class="font-syne" style="font-size: 18px; font-weight: 700;">Expert WP Admin</span>
+            </div>
+
+            <nav class="nav-menu">
+                <a class="nav-item active">
+                    <i data-lucide="pie-chart" width="18"></i> Dashboard
+                </a>
+                <a class="nav-item">
+                    <i data-lucide="shopping-bag" width="18"></i> Orders Management
+                </a>
+                <a class="nav-item">
+                    <i data-lucide="repeat" width="18"></i> Subscriptions
+                </a>
+                <a class="nav-item">
+                    <i data-lucide="credit-card" width="18"></i> Payments
+                </a>
+                <a class="nav-item">
+                    <i data-lucide="users" width="18"></i> Customers
+                </a>
+                <a class="nav-item">
+                    <i data-lucide="settings" width="18"></i> Web Settings
+                </a>
+            </nav>
+
+            <div style="padding: 24px; font-size: 12px; color: #6B7280; border-top: 1px solid rgba(255,255,255,0.1);">
+                View Site <i data-lucide="external-link" width="12" style="display:inline; vertical-align:middle;"></i>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="topbar">
+                <div class="flex items-center gap-4">
+                    <h2 class="card-title text-dark">Administrative Overview</h2>
+                </div>
+                <div class="flex items-center gap-6">
+                    <div style="position: relative;">
+                        <i data-lucide="bell" width="20" color="#64748B"></i>
+                        <div
+                            style="position:absolute; top:-2px; right:-2px; width:8px; height:8px; background:var(--red-danger); border-radius:50%;">
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <img src="https://ui-avatars.com/api/?name=Admin&background=1E3FBF&color=fff"
+                            style="width:36px; height:36px; border-radius:50%;">
+                        <div style="font-weight: 600; font-size: 14px;">Super Admin</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-area">
+
+                <!-- Stats Row -->
+                <div class="admin-stats-grid">
+                    <!-- Blue Orders -->
+                    <div class="admin-stat-card">
+                        <div class="flex justify-between items-start">
+                            <div class="stat-icon" style="background:#EFF6FF; color:#3B82F6;"><i
+                                    data-lucide="shopping-cart"></i></div>
+                            <div class="trend-up"><i data-lucide="trending-up" width="14"></i> 12%</div>
+                        </div>
+                        <div
+                            style="font-size: 32px; font-weight: 800; font-family:var(--font-heading); color:var(--text-dark);">
+                            1,284</div>
+                        <div style="font-size: 14px; color: var(--text-muted); font-weight: 500;">Total Orders</div>
+                    </div>
+
+                    <!-- Amber Pending -->
+                    <div class="admin-stat-card">
+                        <div class="flex justify-between items-start">
+                            <div class="stat-icon" style="background:#FFFBEB; color:#F59E0B;"><i
+                                    data-lucide="clock"></i></div>
+                            <div class="trend-down"><i data-lucide="trending-down" width="14"></i> 3%</div>
+                        </div>
+                        <div
+                            style="font-size: 32px; font-weight: 800; font-family:var(--font-heading); color:var(--text-dark);">
+                            45</div>
+                        <div style="font-size: 14px; color: var(--text-muted); font-weight: 500;">Pending Actions</div>
+                    </div>
+
+                    <!-- Red Payments -->
+                    <div class="admin-stat-card">
+                        <div class="flex justify-between items-start">
+                            <div class="stat-icon" style="background:#FEF2F2; color:#EF4444;"><i
+                                    data-lucide="alert-circle"></i></div>
+                            <div class="trend-down"><i data-lucide="trending-down" width="14"></i> 1%</div>
+                        </div>
+                        <div
+                            style="font-size: 32px; font-weight: 800; font-family:var(--font-heading); color:var(--text-dark);">
+                            12</div>
+                        <div style="font-size: 14px; color: var(--text-muted); font-weight: 500;">Failed Payments</div>
+                    </div>
+
+                    <!-- Green Subscriptions -->
+                    <div class="admin-stat-card">
+                        <div class="flex justify-between items-start">
+                            <div class="stat-icon" style="background:#ECFDF5; color:#10B981;"><i
+                                    data-lucide="repeat"></i></div>
+                            <div class="trend-up"><i data-lucide="trending-up" width="14"></i> 8%</div>
+                        </div>
+                        <div
+                            style="font-size: 32px; font-weight: 800; font-family:var(--font-heading); color:var(--text-dark);">
+                            342</div>
+                        <div style="font-size: 14px; color: var(--text-muted); font-weight: 500;">Active Subs</div>
+                    </div>
+
+                    <!-- Indigo Revenue -->
+                    <div class="admin-stat-card">
+                        <div class="flex justify-between items-start">
+                            <div class="stat-icon" style="background:#EEF2FF; color:#4F46E5;"><i
+                                    data-lucide="wallet"></i></div>
+                            <div class="trend-up"><i data-lucide="trending-up" width="14"></i> 24%</div>
+                        </div>
+                        <div
+                            style="font-size: 32px; font-weight: 800; font-family:var(--font-heading); color:var(--text-dark);">
+                            ৳1.2M</div>
+                        <div style="font-size: 14px; color: var(--text-muted); font-weight: 500;">Monthly Revenue</div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-8">
+                    <!-- Orders Table -->
+                    <div class="admin-table" style="grid-column: span 2;">
+                        <div class="pill-tab-bar">
+                            <div class="pill-tab active">All Orders</div>
+                            <div class="pill-tab">
+                                <div style="display:flex; align-items:center; gap:6px;">
+                                    <div
+                                        style="width:8px;height:8px;border-radius:50%;background:var(--amber-warning);">
+                                    </div>Action Needed
+                                </div>
+                            </div>
+                            <div class="pill-tab">Completed</div>
+                        </div>
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Order Details</th>
+                                    <th>Customer</th>
+                                    <th>Amount</th>
+                                    <th>Status</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>
+                                        <div style="font-weight: 600;">SEO Backlinks Package</div>
+                                        <div class="text-mono" style="font-size: 12px; color: var(--text-muted);">
+                                            #ORD-8942</div>
+                                    </td>
+                                    <td>
+                                        <div style="font-weight: 500;">Hasibul Islam</div>
+                                        <div style="font-size: 12px; color: var(--text-muted);">hasib@gmail.com</div>
+                                    </td>
+                                    <td style="font-weight: 600;">৳3,500</td>
+                                    <td><span class="badge badge-pending">Pending Info</span></td>
+                                    <td><button class="btn btn-sm"
+                                            style="background:var(--primary-dark); color:white; border-radius:100px;">Manage</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="font-weight: 600;">Upwork Profile Boost</div>
+                                        <div class="text-mono" style="font-size: 12px; color: var(--text-muted);">
+                                            #ORD-8941</div>
+                                    </td>
+                                    <td>
+                                        <div style="font-weight: 500;">Nafis Ahmed</div>
+                                        <div style="font-size: 12px; color: var(--text-muted);">nafis@yahoo.com</div>
+                                    </td>
+                                    <td style="font-weight: 600;">৳2,000</td>
+                                    <td><span class="badge badge-processing">In Progress</span></td>
+                                    <td><button class="btn btn-sm"
+                                            style="background:var(--primary-dark); color:white; border-radius:100px;">Manage</button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div style="font-weight: 600;">FB Ads $100 Load</div>
+                                        <div class="text-mono" style="font-size: 12px; color: var(--text-muted);">
+                                            #ORD-8940</div>
+                                    </td>
+                                    <td>
+                                        <div style="font-weight: 500;">Tasfia Rahman</div>
+                                        <div style="font-size: 12px; color: var(--text-muted);">tasfia@agency.com</div>
+                                    </td>
+                                    <td style="font-weight: 600;">৳12,500</td>
+                                    <td><span class="badge badge-active">Completed</span></td>
+                                    <td><button class="btn btn-sm btn-ghost" style="border-radius:100px;">View</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Payment Settings Block -->
+                    <div>
+                        <div class="card" style="box-shadow: var(--shadow-sm);">
+                            <div style="padding: var(--space-6); border-bottom: 1px solid var(--border);">
+                                <h3 style="font-size: 18px; font-weight: 700; color: var(--text-dark);">Payment Gateways
+                                </h3>
+                                <p style="font-size: 13px; color: var(--text-muted);">Configure active payment methods
+                                </p>
+                            </div>
+
+                            <!-- MFS Settings Row -->
+                            <div class="settings-row">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        style="width:40px;height:40px;border-radius:50%;background:#E2136E;color:white;display:flex;align-items:center;justify-content:center;font-weight:700;">
+                                        b</div>
+                                    <div>
+                                        <div style="font-weight: 600;">bKash Agent</div>
+                                        <div style="font-size: 12px; color: var(--text-muted);" class="text-mono">
+                                            01751106***</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button class="btn btn-ghost" style="padding:6px;"><i data-lucide="edit-2"
+                                            width="14"></i></button>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <div class="settings-row">
+                                <div class="flex items-center gap-4">
+                                    <div
+                                        style="width:40px;height:40px;border-radius:8px;background:#F06D21;display:flex;align-items:center;justify-content:center;">
+                                        <div style="width:20px;height:12px;background:white;border-radius:2px;"></div>
+                                    </div>
+                                    <div>
+                                        <div style="font-weight: 600;">Nagad Personal</div>
+                                        <div style="font-size: 12px; color: var(--text-muted);" class="text-mono">
+                                            01655506***</div>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3">
+                                    <button class="btn btn-ghost" style="padding:6px;"><i data-lucide="edit-2"
+                                            width="14"></i></button>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" checked>
+                                        <span class="slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- SSL Commerz Block -->
+                            <div
+                                style="padding: var(--space-6); background: #F8FAFC; border-top: 1px solid var(--border);">
+                                <div
+                                    style="background: white; border: 1.5px solid #00A651; border-radius: var(--radius-md); padding: var(--space-4);">
+                                    <div class="flex justify-between items-center mb-3">
+                                        <div class="flex items-center gap-2">
+                                            <i data-lucide="shield-check" color="#00A651" width="18"></i>
+                                            <span style="font-weight: 700; color: #00A651;">SSL Commerz IPN</span>
+                                        </div>
+                                        <label class="toggle-switch">
+                                            <input type="checkbox" checked>
+                                            <span class="slider"></span>
+                                        </label>
+                                    </div>
+                                    <input type="text" class="input-field w-full text-mono" value="expertit_test_***"
+                                        disabled style="height:36px; font-size:12px; margin-bottom:8px;">
+                                    <button class="btn btn-sm w-full"
+                                        style="background:#ECFDF5; color:#065F46; border:1px solid #A7F3D0;">Configure
+                                        API Keys</button>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </main>
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+
+</html>
